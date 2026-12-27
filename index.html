@@ -930,9 +930,9 @@
             });
         }
 
-        const bgMusic = new Audio('Dekhha.mp3');
+        const bgMusic = new Audio('./Dekhha.mp3');
+bgMusic.preload = 'auto';
 bgMusic.loop = true;
-
 function startAmbientMusic() {
     if (isMusicPlaying) return;
     bgMusic.play().then(() => {
