@@ -930,33 +930,30 @@
             });
         }
 
-        function startAmbientMusic() {
-            try {
-                if (!audioCtx) {
-                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                }
-                if (audioCtx.state === 'suspended') audioCtx.resume();
-                if (isMusicPlaying) return;
-                isMusicPlaying = true;
-                document.getElementById('music-pill').classList.add('music-active');
-                document.getElementById('music-status').textContent = 'Playing';
-                playRomanticChord();
-                melodyTimer = setInterval(playRomanticChord, 3000);
-            } catch (e) {
-                console.log('Audio init blocked:', e);
-            }
-        }
+        const bgMusic = new Audio('Alfaaz.mp3');
+bgMusic.loop = true;
 
-        function toggleAmbientMusic() {
-            if (isMusicPlaying) {
-                isMusicPlaying = false;
-                clearInterval(melodyTimer);
-                document.getElementById('music-pill').classList.remove('music-active');
-                document.getElementById('music-status').textContent = 'Play Music';
-            } else {
-                startAmbientMusic();
-            }
-        }
+function startAmbientMusic() {
+    if (isMusicPlaying) return;
+    bgMusic.play().then(() => {
+        isMusicPlaying = true;
+        document.getElementById('music-pill').classList.add('music-active');
+        document.getElementById('music-status').textContent = 'Playing';
+    }).catch((e) => {
+        console.log('Audio init blocked:', e);
+    });
+}
+
+function toggleAmbientMusic() {
+    if (isMusicPlaying) {
+        isMusicPlaying = false;
+        bgMusic.pause();
+        document.getElementById('music-pill').classList.remove('music-active');
+        document.getElementById('music-status').textContent = 'Play Music';
+    } else {
+        startAmbientMusic();
+    }
+}
 
         /* ==============================================================
            3. LIVE "TIME CELEBRATING YOU" COUNTER
